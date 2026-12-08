@@ -1,8 +1,6 @@
 <?xml version="1.0" ?>
 <!--
-  Etapa II — Subcenario GNRON (Goal Non-Reachable with Obstacles Nearby)
-  Partida: S = (0.0, 0.0, 0.0) | Meta: T = (6.0, 0.0)
-  Parede posicionada a 0.45 m ATRAS da meta (face frontal em x = 6.45 m < rho_0).
+  Cenário GNRON: parede a 0.45 m atrás da meta (S = (0, 0), T = (6, 0)).
 -->
 <sdf version="1.9">
   <world name="cenario_gnron">

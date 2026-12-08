@@ -1,10 +1,6 @@
 """
-Etapa II — Nó Avaliador de Navegação ("O Juiz Imparcial" da Tabela 1 do Edital).
-
-ÚNICO NÓ AUTORIZADO A ASSINAR /ground_truth/odom na Etapa II (Decisão D3)!
-Registra a trajetória real (Ground Truth), a estimativa odométrica (/odom_est),
-a distância mínima real aos obstáculos (/scan), colisões, comprimento, tempo,
-status final (SUCCESS / LOCAL_MINIMUM / TIMEOUT) e pontos H_i / L_i do Bug2.
+Nó avaliador da Etapa II: registra séries temporais (/ground_truth/odom, /odom_est,
+/scan, /nav_status e /nav_events) em CSV e consolida as métricas da execução em JSON.
 """
 
 import csv
@@ -26,12 +22,7 @@ class NavMetricsLoggerNode(Node):
     def __init__(self):
         super().__init__("nav_metrics_logger_node")
 
-        default_csv = str(
-            Path("/mnt/Storage/Documentos/Documentos/UFBA/Mestrado/Robotica_Movel/Projeto6_PedroHugo")
-            / "resultados"
-            / "etapa2"
-            / "etapa2_log.csv"
-        )
+        default_csv = str(Path.cwd() / "resultados" / "etapa2_bateria" / "etapa2_log.csv")
         self.declare_parameter("output_csv", default_csv)
         self.declare_parameter("collision_radius", 0.21)
         self.declare_parameter("goal_x", 6.0)

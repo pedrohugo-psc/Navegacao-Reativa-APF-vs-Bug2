@@ -1,14 +1,8 @@
 """
-Etapa II — Método B: Algoritmo Bug2 (Lumelsky & Stepanov, 1987).
+Controlador reativo baseado no algoritmo Bug2.
 
-REGRA DE OURO DO EDITAL (Decisão D3 do memoria.md):
-  Este nó assina EXCLUSIVAMENTE /odom_est e /scan (com qos_profile_sensor_data).
-  Ele NUNCA assina /ground_truth/odom!
-
-Publica:
-  - /cmd_vel (geometry_msgs/msg/Twist)
-  - /nav_status (std_msgs/msg/String): RUNNING | SUCCESS | UNREACHABLE | TIMEOUT
-  - /nav_events (std_msgs/msg/String): JSON com lista de pontos H_i e L_i
+Assina: /odom_est, /scan (qos_profile_sensor_data).
+Publica: /cmd_vel, /nav_status, /nav_events (pontos H_j e L_j em JSON).
 """
 
 import json
@@ -70,7 +64,6 @@ class Bug2NavigatorNode(Node):
         self.hit_points: list[list[float]] = []
         self.leave_points: list[list[float]] = []
 
-        # Assina APENAS /odom_est e /scan (nunca /ground_truth/odom!)
         self.sub_odom = self.create_subscription(Odometry, "/odom_est", self._on_odom, 20)
         self.sub_scan = self.create_subscription(
             LaserScan, "/scan", self._on_scan, qos_profile_sensor_data

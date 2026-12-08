@@ -1,11 +1,8 @@
 """
-Etapa I (Peso 20%) — Nó ROS 2 Estimador de Pose por Odometria RK2.
+Estimador de pose plana por odometria diferencial com integração RK2 (Ponto Médio).
 
-REGRA DE OURO DO EDITAL (Decisão D3 do memoria.md):
-  Este nó assina EXCLUSIVAMENTE /joint_states (encoders das rodas).
-  Ele NUNCA assina /ground_truth/odom!
-
-Publica a pose estimada (x_est, y_est, theta_est) e velocidades (v, w) em /odom_est.
+Assina: /joint_states.
+Publica: /odom_est.
 """
 
 import random
@@ -48,7 +45,7 @@ class OdomEstimatorNode(Node):
         self.ultimo_phi_e: float | None = None
         self.ultimo_phi_d: float | None = None
 
-        # Assina APENAS os encoders das rodas (/joint_states)
+        # Assina os encoders das rodas (/joint_states)
         self.sub_js = self.create_subscription(
             JointState, "/joint_states", self._on_joint_states, 20
         )
@@ -102,7 +99,7 @@ class OdomEstimatorNode(Node):
             w_e += self.rng.gauss(0.0, self.noise_std)
             w_d += self.rng.gauss(0.0, self.noise_std)
 
-        # Integração numérica RK2 (Ponto Médio) — mesma função da Fase 2!
+        # Integração numérica RK2 (Ponto Médio)
         self.x, self.y, self.theta, v_est, w_est = passo_odometria_rk2(
             self.x, self.y, self.theta, w_d, w_e, dt, self.r, self.l
         )

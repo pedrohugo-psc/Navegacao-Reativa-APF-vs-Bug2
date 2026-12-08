@@ -1,11 +1,9 @@
 """
-Launch File da Fase 3 — Infraestrutura Gazebo Harmonic + ros_gz_bridge.
+Launch file base: inicializa Gazebo Harmonic e a ponte ros_gz_bridge.
 
-Uso com interface grafica 3D (para voce ver o robo e pilotar no teclado):
-    ros2 launch projeto6_navegacao fase3_infraestrutura.launch.py
-
-Uso em modo headless (sem janela grafica, para testes rapidos/automatizados):
-    ros2 launch projeto6_navegacao fase3_infraestrutura.launch.py headless:=true
+Exemplos de uso:
+    ros2 launch projeto6_navegacao simulacao_base.launch.py
+    ros2 launch projeto6_navegacao simulacao_base.launch.py headless:=true
 """
 
 import os

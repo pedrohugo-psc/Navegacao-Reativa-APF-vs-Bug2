@@ -1,10 +1,9 @@
 <?xml version="1.0" ?>
 <!--
-  Modelo Fisico do Robo Diferencial — Projeto 6 (PPGEE0060 / UFBA)
-  Parametros cinematicos (Decisao D2 do memoria.md):
+  Modelo SDF do robô diferencial (robo_diferencial):
     - Raio das rodas motrizes: R = 0.05 m
-    - Bitola (distancia entre rodas): L = 0.35 m (y = +0.175 m e y = -0.175 m)
-    - Referencial base_link: EXATAMENTE no ponto medio do eixo das rodas (x=0, y=0, z=0.05)
+    - Bitola entre rodas: L = 0.35 m (y = +/-0.175 m)
+    - Referencial base_link no ponto médio do eixo motriz (0, 0, 0.05)
 -->
 <sdf version="1.9">
   <model name="robo_diferencial">
@@ -287,8 +286,7 @@
       <update_rate>100</update_rate>
     </plugin>
 
-    <!-- Plugin 4: Ground Truth (pose real do base_link em /ground_truth/odom) -->
-    <!-- REGRA DE OURO: Apenas o no avaliador pode assinar este topico!        -->
+    <!-- Pose de referência (ground truth) em /ground_truth/odom -->
     <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
       <odom_frame>world</odom_frame>
       <robot_base_frame>base_link</robot_base_frame>

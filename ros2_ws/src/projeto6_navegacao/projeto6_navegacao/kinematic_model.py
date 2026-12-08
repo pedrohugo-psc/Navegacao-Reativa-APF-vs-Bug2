@@ -1,7 +1,4 @@
-"""
-Modelo Cinemático Diferencial e Utilitários Geométricos em SE(2).
-Mesmas equações validadas na Fase 1 (teoria) e Fase 2 (Python puro).
-"""
+"""Modelo cinemático diferencial e utilitários geométricos em SE(2)."""
 
 import math
 

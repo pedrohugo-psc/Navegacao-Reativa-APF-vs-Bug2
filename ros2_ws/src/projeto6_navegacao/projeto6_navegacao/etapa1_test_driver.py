@@ -1,11 +1,6 @@
 """
-Etapa I — Gerador das 3 Trajetórias de Teste Obrigatórias (Seção 2.1 do Edital):
-  1) reta:     v = 0.25 m/s, w = 0.00 rad/s por 20.0 s (5.0 m em linha reta)
-  2) arco:     v = 0.25 m/s, w = 0.25 rad/s por 25.13 s (círculo completo Rc = 1.0 m)
-  3) composto: percurso em "S" (reta + curva esquerda + reta + curva direita + reta)
-
-Publica comandos em /cmd_vel usando o relógio de simulação (/clock) e avisa
-/etapa1_done = True quando a trajetória termina.
+Gerador das trajetórias de teste da Etapa I (reta, arco circular e percurso em "S").
+Publica comandos em /cmd_vel sincronizados a /clock e sinaliza conclusão em /etapa1_done.
 """
 
 import rclpy

@@ -1,8 +1,6 @@
 <?xml version="1.0" ?>
 <!--
-  Etapa II — Cenario A: Obstaculos Esparsos e Corredor (cenario_a_esparsos.sdf)
-  Partida: S = (0.0, 0.0, 0.0) | Meta: T = (8.0, 0.0)
-  Valida desvio suave em obstaculos convexos e passagem por corredor.
+  Cenário A: obstáculos convexos esparsos e corredor (S = (0, 0), T = (8, 0)).
 -->
 <sdf version="1.9">
   <world name="cenario_a_esparsos">
@@ -53,7 +51,7 @@
       </link>
     </model>
 
-    <!-- Obstaculos do Cenario A (mesma geometria validada na Fase 2!) -->
+    <!-- Obstáculos do Cenário A -->
     <model name="obstaculos_cenario_a">
       <static>true</static>
 

@@ -8,6 +8,17 @@ ros2_ws/build/
 ros2_ws/install/
 ros2_ws/log/
 
+# LaTeX auxiliary files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
 # OS / Editor
 .DS_Store
 Thumbs.db

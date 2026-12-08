@@ -1,6 +1,6 @@
 """
-Executa automaticamente os 3 ensaios obrigatórios da Etapa I no Gazebo Harmonic (headless)
-e gera os gráficos e a tabela de RMSE ao final.
+Executa as três trajetórias de validação da Etapa I no Gazebo Harmonic (headless)
+e gera os gráficos comparativos e métricas de RMSE.
 
 Uso:
     python3 scripts/run_etapa1.py
@@ -14,7 +14,7 @@ import time
 from pathlib import Path
 
 
-PROJETO_DIR = Path("/mnt/Storage/Documentos/Documentos/UFBA/Mestrado/Robotica_Movel/Projeto6_PedroHugo")
+PROJETO_DIR = Path(__file__).resolve().parent.parent
 RESULTADOS_DIR = PROJETO_DIR / "resultados" / "etapa1"
 ROS2_SETUP = "/opt/ros/jazzy/setup.bash"
 WS_SETUP = str(PROJETO_DIR / "ros2_ws" / "install" / "setup.bash")

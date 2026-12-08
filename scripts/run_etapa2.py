@@ -1,20 +1,12 @@
 """
-Fase 6 — Orquestrador Científico da Etapa II (Seções 4.6 e 5.1 do Edital).
+Execução automatizada da Etapa II no Gazebo Harmonic (modo headless):
+  1) Bateria comparativa (N = 5 sementes: 42..46) nos cenários A, B e GNRON (30 rodadas)
+  2) Estudo paramétrico do APF no Cenário A e limiar GNRON (8 rodadas, semente 42)
 
-Executa em modo headless no Gazebo Harmonic:
-  1) Bateria Principal de Repetibilidade (N = 5 sementes fixas: 42, 43, 44, 45, 46):
-       - Cenário A (Esparsos e Corredor): APF (5x) e Bug2 (5x)
-       - Cenário B (Armadilha em "U"):    APF (5x) e Bug2 (5x)
-       - Subcenário GNRON:                APF (5x) e Bug2 (5x)
-  2) Estudo Paramétrico do APF (seed = 42):
-       - Cenário A variando (rho_0, k_rep): fraco, nominal, forte e ganho alto
-       - Cenário GNRON variando rho_0 em {0.35, 0.80, 1.10, 1.50} m
-
-É resumível: se o JSON de uma rodada já existir, pula automaticamente!
-Ao final, chama scripts/plot_fase6_resultados.py para gerar a Tabela 1 e os gráficos.
+Ao final, executa scripts/plot_etapa2.py para consolidar as tabelas e figuras.
 
 Uso:
-    python3 scripts/run_fase6_experimentos.py
+    python3 scripts/run_etapa2.py
 """
 
 import json
@@ -26,7 +18,7 @@ import time
 from pathlib import Path
 
 
-PROJETO_DIR = Path("/mnt/Storage/Documentos/Documentos/UFBA/Mestrado/Robotica_Movel/Projeto6_PedroHugo")
+PROJETO_DIR = Path(__file__).resolve().parent.parent
 BATERIA_DIR = PROJETO_DIR / "resultados" / "etapa2_bateria"
 PARAM_DIR = PROJETO_DIR / "resultados" / "etapa2_parametrico"
 ROS2_SETUP = "/opt/ros/jazzy/setup.bash"
@@ -106,9 +98,7 @@ def rodar_uma_execucao(
 
 
 def main():
-    print("=========================================================================", flush=True)
-    print(" FASE 6 — BATERIA PRINCIPAL (N = 5 SEMENTES: 42, 43, 44, 45, 46)", flush=True)
-    print("=========================================================================", flush=True)
+    print("\n=== BATERIA PRINCIPAL DA ETAPA II (N = 5 SEMENTES: 42..46) ===", flush=True)
 
     bateria = [
         ("cenario_a", "apf", 65.0),
@@ -124,9 +114,7 @@ def main():
             csv_path = BATERIA_DIR / f"{cenario}_{metodo}_seed{s}.csv"
             rodar_uma_execucao(cenario, metodo, csv_path, seed=s, timeout_s=tout)
 
-    print("\n=========================================================================", flush=True)
-    print(" FASE 6 — ESTUDO PARAMÉTRICO DO APF (Seção 4.6 do Edital)", flush=True)
-    print("=========================================================================", flush=True)
+    print("\n=== ESTUDO PARAMÉTRICO DO APF ===", flush=True)
 
     # Parte A: Sensibilidade a (rho_0, k_rep) no Cenário A
     configs_a = [
@@ -149,8 +137,8 @@ def main():
             "cenario_gnron", "apf", csv_path, seed=42, k_att=1.0, k_rep=0.80, rho_0=rho0, timeout_s=45.0
         )
 
-    print("\n>>> Consolidando Tabela 1 e gerando figuras finais da Etapa II...", flush=True)
-    subprocess.run([sys.executable, str(PROJETO_DIR / "scripts" / "plot_fase6_resultados.py")], check=True)
+    print("\n>>> Consolidando tabelas e figuras da Etapa II...", flush=True)
+    subprocess.run([sys.executable, str(PROJETO_DIR / "scripts" / "plot_etapa2.py")], check=True)
 
 
 if __name__ == "__main__":

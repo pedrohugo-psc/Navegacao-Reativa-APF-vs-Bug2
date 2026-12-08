@@ -1,18 +1,10 @@
 """
-Launch File da Etapa II (Peso 50%) — Navegação Reativa (APF vs. Bug2) no Gazebo Harmonic.
+Launch file da Etapa II: navegação reativa (APF e Bug2) no Gazebo Harmonic.
 
-Exemplos de uso (com interface gráfica 3D para assistir ao vivo!):
-  1) APF no Cenário A (Esparsos e Corredor):
-     ros2 launch projeto6_navegacao etapa2_navegacao.launch.py metodo:=apf cenario:=cenario_a
-
-  2) APF no Cenário B (Armadilha em "U" -> veja o robô travar no mínimo local!):
-     ros2 launch projeto6_navegacao etapa2_navegacao.launch.py metodo:=apf cenario:=cenario_b
-
-  3) Bug2 no Cenário B (Armadilha em "U" -> veja o robô contornar o "U" e vencer!):
-     ros2 launch projeto6_navegacao etapa2_navegacao.launch.py metodo:=bug2 cenario:=cenario_b
-
-  4) APF no Subcenário GNRON (Parede atrás da meta):
-     ros2 launch projeto6_navegacao etapa2_navegacao.launch.py metodo:=apf cenario:=cenario_gnron
+Exemplos de uso:
+    ros2 launch projeto6_navegacao etapa2_navegacao.launch.py metodo:=apf cenario:=cenario_a
+    ros2 launch projeto6_navegacao etapa2_navegacao.launch.py metodo:=bug2 cenario:=cenario_b
+    ros2 launch projeto6_navegacao etapa2_navegacao.launch.py metodo:=apf cenario:=cenario_gnron
 """
 
 import os
@@ -60,10 +52,7 @@ def _criar_acoes(context, *args, **kwargs):
     world_path = os.path.join(pkg_share, "worlds", world_file)
 
     csv_padrao = str(
-        Path("/mnt/Storage/Documentos/Documentos/UFBA/Mestrado/Robotica_Movel/Projeto6_PedroHugo")
-        / "resultados"
-        / "etapa2"
-        / f"{cenario}_{metodo}_seed{seed}.csv"
+        Path.cwd() / "resultados" / "etapa2_bateria" / f"{cenario}_{metodo}_seed{seed}.csv"
     )
     output_csv = LaunchConfiguration("output_csv").perform(context) or csv_padrao
 

@@ -1,8 +1,6 @@
 <?xml version="1.0" ?>
 <!--
-  Mundo de Teste da Fase 3 e Etapa I (mundo_etapa1_vazio.sdf)
-  Contem espaco amplo livre para as 3 trajetorias da Etapa I e paredes externas
-  afastadas (x em [-4, 12], y em [-6, 6]) para o LiDAR medir distancias reais.
+  Arena plana livre para validação da odometria na Etapa I.
 -->
 <sdf version="1.9">
   <world name="mundo_etapa1_vazio">

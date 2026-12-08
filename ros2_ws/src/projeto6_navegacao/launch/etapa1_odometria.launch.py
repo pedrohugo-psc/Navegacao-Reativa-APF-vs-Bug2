@@ -1,12 +1,10 @@
 """
-Launch File da Etapa I (Peso 20%) — Modelagem Cinemática e Odometria RK2.
+Launch file da Etapa I: simulação e validação da odometria RK2.
 
-Exemplos de uso (com interface gráfica 3D do Gazebo para assistir ao vivo):
+Exemplos de uso:
     ros2 launch projeto6_navegacao etapa1_odometria.launch.py trajetoria:=reta
     ros2 launch projeto6_navegacao etapa1_odometria.launch.py trajetoria:=arco
     ros2 launch projeto6_navegacao etapa1_odometria.launch.py trajetoria:=composto
-
-Em modo headless (sem janela gráfica, mais rápido):
     ros2 launch projeto6_navegacao etapa1_odometria.launch.py trajetoria:=composto headless:=true
 """
 
@@ -35,12 +33,7 @@ def _criar_acoes(context, *args, **kwargs):
     noise_std = float(LaunchConfiguration("encoder_noise_std").perform(context))
     seed = int(LaunchConfiguration("seed").perform(context))
 
-    csv_padrao = str(
-        Path("/mnt/Storage/Documentos/Documentos/UFBA/Mestrado/Robotica_Movel/Projeto6_PedroHugo")
-        / "resultados"
-        / "etapa1"
-        / f"etapa1_{trajetoria}.csv"
-    )
+    csv_padrao = str(Path.cwd() / "resultados" / "etapa1" / f"etapa1_{trajetoria}.csv")
     output_csv = LaunchConfiguration("output_csv").perform(context) or csv_padrao
 
     cmd_gz = ["gz", "sim", "-r"]

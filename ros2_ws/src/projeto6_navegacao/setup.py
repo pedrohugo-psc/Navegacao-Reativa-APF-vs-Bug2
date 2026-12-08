@@ -21,9 +21,9 @@ setup(
     ],
     install_requires=["setuptools"],
     zip_safe=True,
-    maintainer="Pedro Hugo",
-    maintainer_email="pedro@ufba.br",
-    description="Projeto 6 (PPGEE0060 - UFBA): Odometria RK2, APF e Bug2 em ROS 2 + Gazebo Harmonic.",
+    maintainer="Pedro Hugo Passos da Silva Carlos",
+    maintainer_email="pedrohugo.psc@gmail.com",
+    description="Odometria RK2 e navegacao reativa (APF vs. Bug2) em ROS 2 Jazzy e Gazebo Harmonic.",
     license="MIT",
     entry_points={
         "console_scripts": [

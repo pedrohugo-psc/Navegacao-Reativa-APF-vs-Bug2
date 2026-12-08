@@ -1,12 +1,7 @@
 """
-Script de Análise e Plotagem da Etapa I (Odometria RK2 vs. Ground Truth).
+Análise e geração das figuras da Etapa I (odometria RK2 vs. ground truth).
 
-Lê os 3 CSVs gerados pelo metrics_logger_node em resultados/etapa1/:
-  - etapa1_reta.csv
-  - etapa1_arco.csv
-  - etapa1_composto.csv
-
-Gera as figuras prontas para análise e para o artigo IEEE (Seção IV-A):
+Lê os CSVs em resultados/etapa1/ e gera:
   - fig1_etapa1_trajetorias.png
   - fig2_etapa1_erros.png
 
@@ -28,11 +23,8 @@ if "--show" not in sys.argv:
 import matplotlib.pyplot as plt
 
 
-PASTA_ETAPA1 = (
-    Path("/mnt/Storage/Documentos/Documentos/UFBA/Mestrado/Robotica_Movel/Projeto6_PedroHugo")
-    / "resultados"
-    / "etapa1"
-)
+PROJETO_DIR = Path(__file__).resolve().parent.parent
+PASTA_ETAPA1 = PROJETO_DIR / "resultados" / "etapa1"
 
 ENSAIOS = [
     ("reta", "Trajetória 1: Linha Reta (5 m)"),

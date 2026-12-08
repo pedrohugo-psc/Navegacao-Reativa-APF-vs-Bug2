@@ -1,9 +1,6 @@
 """
-Nó Avaliador ("O Juiz Imparcial") — Registro de Séries Temporais e Métricas.
-
-ÚNICO NÓ DO PROJETO AUTORIZADO A ASSINAR /ground_truth/odom (Decisão D3)!
-Compara /odom_est contra /ground_truth/odom, calcula e_p(t), e_theta(t), RMSE_p e
-RMSE_theta, e salva tudo em CSV na pasta resultados/ para geração de gráficos.
+Nó avaliador da Etapa I: registra /odom_est e /ground_truth/odom em CSV
+e calcula erros instantâneos e RMSE de posição e orientação.
 """
 
 import csv
@@ -22,12 +19,7 @@ class MetricsLoggerNode(Node):
     def __init__(self):
         super().__init__("metrics_logger_node")
 
-        default_csv = str(
-            Path("/mnt/Storage/Documentos/Documentos/UFBA/Mestrado/Robotica_Movel/Projeto6_PedroHugo")
-            / "resultados"
-            / "etapa1"
-            / "etapa1_log.csv"
-        )
+        default_csv = str(Path.cwd() / "resultados" / "etapa1" / "etapa1_log.csv")
         self.declare_parameter("output_csv", default_csv)
 
         self.output_csv = Path(str(self.get_parameter("output_csv").value))
@@ -40,7 +32,7 @@ class MetricsLoggerNode(Node):
         self.linhas: list[list[float]] = []
         self.encerrado = False
 
-        # Assina Ground Truth (exclusivo do avaliador!) e a nossa Odometria estimada
+        # Assinaturas de validação (ground truth e odometria estimada)
         self.sub_gt = self.create_subscription(Odometry, "/ground_truth/odom", self._on_gt, 20)
         self.sub_est = self.create_subscription(Odometry, "/odom_est", self._on_est, 20)
         self.sub_done = self.create_subscription(Bool, "/etapa1_done", self._on_done, 10)

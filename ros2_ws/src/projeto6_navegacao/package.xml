@@ -3,8 +3,8 @@
 <package format="3">
   <name>projeto6_navegacao</name>
   <version>0.1.0</version>
-  <description>Projeto 6 (PPGEE0060 - Robotica Movel UFBA): Odometria RK2 e Navegacao Reativa (APF vs Bug2) em ROS 2 Jazzy + Gazebo Harmonic.</description>
-  <maintainer email="pedro@ufba.br">Pedro Hugo</maintainer>
+  <description>Odometria RK2 e Navegacao Reativa (APF vs. Bug2) em ROS 2 Jazzy e Gazebo Harmonic (PPGEE0060 - UFBA).</description>
+  <maintainer email="pedrohugo.psc@gmail.com">Pedro Hugo Passos da Silva Carlos</maintainer>
   <license>MIT</license>
 
   <exec_depend>rclpy</exec_depend>

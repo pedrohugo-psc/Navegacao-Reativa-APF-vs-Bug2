@@ -1,8 +1,6 @@
 <?xml version="1.0" ?>
 <!--
-  Etapa II — Cenario B: Armadilha Concava em "U" (cenario_b_armadilha_u.sdf)
-  Partida: S = (0.0, 0.0, 0.0) | Meta: T = (6.0, 0.0)
-  Demonstra minimo local no APF (F_total = 0) vs. escape completo do Bug2!
+  Cenário B: armadilha côncava em "U" (S = (0, 0), T = (6, 0)).
 -->
 <sdf version="1.9">
   <world name="cenario_b_armadilha_u">

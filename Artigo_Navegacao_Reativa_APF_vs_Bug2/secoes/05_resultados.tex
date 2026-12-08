@@ -1,7 +1,10 @@
-\section{Resultados Experimentais}
+\section{Resultados Experimentais e Discussão}
 
 \subsection{Etapa I: Validação da Odometria RK2}
-% TODO: Analisar os resultados da Tabela~\ref{tab:etapa1_odometria}, Figura~\ref{fig:etapa1_trajetorias} e Figura~\ref{fig:etapa1_erros} para as 3 trajetorias (reta, arco circular e percurso composto em "S").
+
+Na Etapa~I, avaliaram-se o comprimento percorrido e os erros de posição e orientação da odometria RK2 frente ao \textit{ground truth} nas três trajetórias de teste, conforme consolidado na Tabela~\ref{tab:etapa1_odometria} e ilustrado nas Figuras~\ref{fig:etapa1_trajetorias} e~\ref{fig:etapa1_erros}. Na trajetória em linha reta, o robô percorreu $4{,}99\text{ m}$, obtendo $\text{RMSE}_p = 0{,}0039\text{ m}$ e erro final $e_p(t_f) = 0{,}0061\text{ m}$, enquanto na orientação registrou-se $\text{RMSE}_\theta = 0{,}05^\circ$ e $e_\theta(t_f) = 0{,}04^\circ$. Pela Figura~\ref{fig:etapa1_trajetorias}, observa-se que a estimativa odométrica acompanhou de forma praticamente idêntica o \textit{ground truth}, com uma pequena diferença em relação aos $5{,}00\text{ m}$ nominais atribuída às transições físicas de aceleração e frenagem no simulador.
+
+Na trajetória circular, o robô percorreu $6{,}26\text{ m}$ (próximo ao perímetro nominal de $2\pi R_c \approx 6{,}28\text{ m}$), apresentando $\text{RMSE}_p = 0{,}0042\text{ m}$, $e_p(t_f) = 0{,}0055\text{ m}$, $\text{RMSE}_\theta = 0{,}23^\circ$ e $e_\theta(t_f) = 0{,}31^\circ$; ainda assim, o desvio foi tão reduzido que as curvas da odometria e do \textit{ground truth} aparecem visualmente sobrepostas. Por fim, no percurso composto em ``S'', o robô percorreu $4{,}99\text{ m}$ com $\text{RMSE}_p = 0{,}0036\text{ m}$, $e_p(t_f) = 0{,}0039\text{ m}$, $\text{RMSE}_\theta = 0{,}17^\circ$ e $e_\theta(t_f) = 0{,}04^\circ$, repetindo a aderência visual observada nos ensaios anteriores. Como confirma a evolução temporal na Figura~\ref{fig:etapa1_erros}, os erros de posição e orientação mantiveram-se abaixo de $1\text{ cm}$ e $0{,}4^\circ$ durante todo o movimento, validando o estimador RK2 para a etapa de navegação reativa.
 
 \input{tabelas/tabela_etapa1}
 

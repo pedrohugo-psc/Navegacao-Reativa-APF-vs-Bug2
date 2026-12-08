@@ -1,13 +1,8 @@
 """
-Etapa II — Método A: Controlador por Campos Potenciais Artificiais (APF — Khatib, 1986).
+Controlador reativo por Campos Potenciais Artificiais (APF).
 
-REGRA DE OURO DO EDITAL (Decisão D3 do memoria.md):
-  Este nó assina EXCLUSIVAMENTE /odom_est e /scan (com qos_profile_sensor_data).
-  Ele NUNCA assina /ground_truth/odom!
-
-Publica:
-  - /cmd_vel (geometry_msgs/msg/Twist)
-  - /nav_status (std_msgs/msg/String): RUNNING | SUCCESS | LOCAL_MINIMUM | TIMEOUT
+Assina: /odom_est, /scan (qos_profile_sensor_data).
+Publica: /cmd_vel, /nav_status (RUNNING | SUCCESS | LOCAL_MINIMUM | TIMEOUT).
 """
 
 import math
@@ -72,7 +67,6 @@ class ApfNavigatorNode(Node):
         self.status = "RUNNING"
         self.historico_pos: deque[tuple[float, float, float]] = deque()  # (t, x, y)
 
-        # Assina APENAS /odom_est e /scan (nunca /ground_truth/odom!)
         self.sub_odom = self.create_subscription(Odometry, "/odom_est", self._on_odom, 20)
         self.sub_scan = self.create_subscription(
             LaserScan, "/scan", self._on_scan, qos_profile_sensor_data

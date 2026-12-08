@@ -1,8 +1,10 @@
 \section{Desenvolvimento e Implementação}
 
 \subsection{Arquitetura Modular em ROS 2 Jazzy e Gazebo Harmonic}
-% TODO: Descrever os pacotes, plugins SDF do modelo robo_diferencial (diff-drive, joint-state-publisher, gpu_lidar, odometry-publisher), bridge ros_gz_bridge (bridge_params.yaml), QoS (qos_profile_sensor_data em /scan) e sincronizacao temporal (/clock).
-% Referenciar a Figura~\ref{fig:arquitetura_ros2} e as referencias \cite{ros2jazzy,gazeboharmonic}.
+
+Para desenvolver o trabalho, foi montada uma arquitetura modular em ROS~2~Jazzy~\cite{ros2jazzy} e Gazebo~Harmonic~\cite{gazeboharmonic}, ilustrada na Figura~\ref{fig:arquitetura_ros2}, com o objetivo de separar a responsabilidade de cada módulo. No simulador Gazebo, o modelo \texttt{robo\_diferencial} (\texttt{model.sdf}) reúne as características físicas do robô --- como dimensões do chassi, distância entre as rodas e raio das rodas --- além dos plugins de acionamento e sensoriamento. A ponte \texttt{ros\_gz\_bridge} faz a ligação entre o ROS~2 e o Gazebo, sincronizando o relógio simulado (\texttt{/clock}), repassando os comandos de velocidade linear e angular pelo tópico \texttt{/cmd\_vel} para movimentar o robô e trazendo do simulador os tópicos dos sensores: \texttt{/scan}, com as distâncias e ângulos do LiDAR~2D no plano (assinado com QoS \texttt{best\_effort}); \texttt{/joint\_states}, com as leituras das juntas das rodas (\textit{encoders}); e \texttt{/ground\_truth/odom}, com a pose real do robô usada apenas para comparação.
+
+A partir desses tópicos, cada nó executa sua função de forma independente. O nó \texttt{odom\_estimator} recebe os valores das juntas das rodas via \texttt{/joint\_states}, calcula a odometria estimada por RK2 e a publica em \texttt{/odom\_est} para os controladores e avaliadores. Os controladores reativos implementam os algoritmos APF (\texttt{apf\_navigator}) e Bug2 (\texttt{bug2\_navigator}), recebendo as leituras do LiDAR (\texttt{/scan}) e a odometria estimada (\texttt{/odom\_est}) para enviar comandos de velocidade $(v, \omega)$ em \texttt{/cmd\_vel} à ponte \texttt{ros\_gz\_bridge}, além de publicar o estado e os eventos da navegação em \texttt{/nav\_status} e \texttt{/nav\_events}. Por fim, os nós avaliadores (\texttt{metrics\_logger} e \texttt{nav\_metrics}) recebem a pose real em \texttt{/ground\_truth/odom}, a odometria estimada em \texttt{/odom\_est} e os tópicos \texttt{/nav\_status} e \texttt{/nav\_events} para registrar as métricas dos experimentos.
 
 \begin{figure}[htbp]
 \centering
@@ -12,7 +14,11 @@
 \end{figure}
 
 \subsection{Estimador de Odometria (\texttt{odom\_estimator\_node})}
-% TODO: Detalhar a implementacao do no odom_estimator_node.py e do modulo kinematic_model.py (leitura de /joint_states, injecao opcional de ruido gaussiano com seed fixa, passo RK2 e publicacao em /odom_est).
+
+Para realizar o cálculo da odometria, implementou-se o nó \texttt{odom\_estimator\_node} junto ao módulo auxiliar \texttt{kinematic\_model.py}. Esse nó assina exclusivamente o 
+tópico \texttt{/joint\_states} para receber as leituras das juntas das rodas (\textit{encoders}) e, a partir da variação angular no intervalo $\Delta t$ sincronizado ao 
+\texttt{/clock}, obtém as velocidades das rodas e injeta um ruído gaussiano configurável com semente fixa, a fim de avaliar o comportamento do robô sob erro sensorial. Em seguida, o  
+estimador repassa esses valores ao módulo cinemático, que executa o passo de integração RK2 conforme as equações~\eqref{eq:cinematica_direta}--\eqref{eq:rk2_theta}. Por fim, o nó publica a pose estimada e as velocidades $(v, \omega)$ no tópico \texttt{/odom\_est}.
 
 \subsection{Controladores Reativos: APF e Bug2}
 
@@ -23,4 +29,7 @@ No nó \texttt{apf\_navigator\_node}, a força resultante é obtida somando a at
 No nó \texttt{bug2\_navigator\_node}, o algoritmo clássico~\cite{lumelsky1987} foi implementado como uma máquina de estados finitos alternando entre busca direta (\texttt{GOAL\_SEEKING}) e contorno de obstáculo (\texttt{WALL\_FOLLOWING}), com ajustes práticos necessários para lidar com as dimensões físicas do robô, a discretização temporal e o ruído sensorial~\cite{siegwart2004}. No modo \texttt{GOAL\_SEEKING}, o robô segue a linha-$m$ rumo à meta até detectar um obstáculo frontal dentro do limiar $d_{\text{hit}}$, registrando o ponto de impacto $H^j$ e iniciando o contorno. No modo \texttt{WALL\_FOLLOWING}, o controlador mantém o obstáculo a uma distância lateral segura $d_{\text{wall}}$ até satisfazer simultaneamente as condições práticas de saída para o ponto $L^j$: ter percorrido um trecho mínimo de contorno $d_{\text{debounce}}$ (evitando trocas falsas de estado logo após $H^j$), reencontrar a linha-$m$ dentro da faixa de tolerância $\delta_m$, estar mais próximo da meta do que $H^j$ por uma margem mínima $\epsilon$ e possuir caminho frontal livre na direção do alvo.
 
 \subsection{Isolamento do \textit{Ground Truth} e Registro de Métricas}
-% TODO: Explicar a garantia arquitetural de que apenas metrics_logger_node.py e nav_metrics_logger_node.py assinam /ground_truth/odom, alem da orquestracao automatizada das baterias (scripts run_etapa1.py e run_fase6_experimentos.py).
+
+Como é necessário comparar a odometria estimada com a trajetória real para avaliar o desempenho do robô tanto na Etapa~I (três trajetórias) quanto na Etapa~II (controladores APF e Bug2), foram implementados dois nós avaliadores: \texttt{metrics\_\allowbreak logger\_\allowbreak node} e \texttt{nav\_\allowbreak metrics\_\allowbreak logger\_\allowbreak node}. Para que essa comparação seja fidedigna, nenhum dos nós de estimação odométrica ou de navegação está inscrito no tópico \texttt{/ground\_\allowbreak truth/\allowbreak odom}, garantindo que os algoritmos operem exclusivamente com as leituras dos sensores LiDAR e \textit{encoders}. Apenas os dois nós avaliadores assinam o \textit{ground truth}: o primeiro compara a odometria estimada com a pose real na Etapa~I, calcula os erros de posição e orientação e seus respectivos valores de RMSE, salvando a série temporal em CSV; já o segundo registra, na Etapa~II, a trajetória real, a odometria estimada, a distância mínima aos obstáculos, colisões, comprimento, tempo, o \textit{status} final da tarefa e os pontos $H^j$ e $L^j$ do Bug2 em arquivos CSV e JSON.
+
+Além disso, construiu-se uma automatização de testes que executa de forma reprodutível no Gazebo sem interface gráfica (\textit{headless}) tanto as três trajetórias da Etapa~I quanto a bateria completa da Etapa~II --- composta por $30$~execuções com $5$~sementes fixas e $8$~execuções paramétricas ---, gerando ao final os gráficos e tabelas utilizados na comparação dos resultados.

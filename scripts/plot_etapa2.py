@@ -1,15 +1,15 @@
 """
-Fase 6 — Consolidação Estatística (Tabela 1 em Markdown + LaTeX) e Figuras Finais da Etapa II.
+Consolidação estatística e geração das figuras da Etapa II (APF vs. Bug2).
 
 Gera:
   - resultados/etapa2_bateria/tabela1_metricas.md
-  - resultados/etapa2_bateria/tabela1_latex.tex  (usando table* largura total, sem sobreposição!)
+  - resultados/etapa2_bateria/tabela1_latex.tex
   - resultados/etapa2_bateria/fig3_etapa2_comparacao_cenarios.png
   - resultados/etapa2_bateria/fig4_etapa2_estudo_parametrico.png
 
 Uso:
-    python3 scripts/plot_fase6_resultados.py
-    python3 scripts/plot_fase6_resultados.py --show
+    python3 scripts/plot_etapa2.py
+    python3 scripts/plot_etapa2.py --show
 """
 
 import csv
@@ -26,7 +26,7 @@ import matplotlib.patches as patches
 import matplotlib.pyplot as plt
 
 
-PROJETO_DIR = Path("/mnt/Storage/Documentos/Documentos/UFBA/Mestrado/Robotica_Movel/Projeto6_PedroHugo")
+PROJETO_DIR = Path(__file__).resolve().parent.parent
 BATERIA_DIR = PROJETO_DIR / "resultados" / "etapa2_bateria"
 PARAM_DIR = PROJETO_DIR / "resultados" / "etapa2_parametrico"
 SEEDS = [42, 43, 44, 45, 46]
