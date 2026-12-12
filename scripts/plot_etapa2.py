@@ -99,11 +99,22 @@ def fmt_ms_tex(vals: list[float], casas: int = 2) -> str:
     return f"${np.mean(arr):.{casas}f} \\pm {np.std(arr, ddof=0):.{casas}f}$"
 
 
+def calcular_variacao_angular(csv_path: Path) -> float:
+    """Calcula a variação angular acumulada (em rad) sobre a orientação ground truth."""
+    d = carregar_csv(csv_path)
+    theta = d["theta_gt"]
+    if len(theta) < 2:
+        return 0.0
+    dtheta = np.diff(theta)
+    dtheta_wrapped = (dtheta + np.pi) % (2.0 * np.pi) - np.pi
+    return float(np.sum(np.abs(dtheta_wrapped)))
+
+
 def gerar_tabela1():
     linhas_md = [
         "# Tabela 1 — Comparação Quantitativa APF vs. Bug2 ($N = 5$ sementes: 42–46)\n",
-        "| Cenário | Método | Sucesso (%) | Colisões | $L_{traj}$ (m) | Tempo (s) | $d_{min}$ (m) | Bloqueios (%) | Erro Odom $e_p(t_f)$ (m) | Dist. Real Meta (m) |",
-        "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
+        "| Cenário | Método | Sucesso (%) | Colisões | $L_{traj}$ (m) | Tempo (s) | $d_{min}$ (m) | $\\Delta\\Theta$ (rad) | Bloqueios (%) | Erro Odom $e_p(t_f)$ (m) | Dist. Real Meta (m) |",
+        "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
     ]
 
     linhas_tex = [
@@ -111,10 +122,10 @@ def gerar_tabela1():
         r"\centering",
         r"\caption{Comparação Quantitativa entre APF e Bug2 nos Cenários Experimentais ($N = 5$ execuções, sementes 42--46, média $\pm$ desvio padrão).}",
         r"\label{tab:comparacao_p6}",
-        r"\setlength{\tabcolsep}{5pt}",
-        r"\begin{tabular}{llcccccccc}",
+        r"\setlength{\tabcolsep}{4pt}",
+        r"\begin{tabular}{llccccccccc}",
         r"\hline",
-        r"\textbf{Cenário} & \textbf{Método} & \textbf{Sucesso (\%)} & \textbf{Colisões} & \textbf{$L_{\text{traj}}$ (m)} & \textbf{$T_{\text{tot}}$ (s)} & \textbf{$d_{\min}$ (m)} & \textbf{Bloqueios (\%)} & \textbf{$e_p(t_f)$ (m)} & \textbf{$d_{\text{meta}}$ (m)} \\",
+        r"\textbf{Cenário} & \textbf{Método} & \textbf{Sucesso (\%)} & \textbf{Colisões} & \textbf{$L_{\text{traj}}$ (m)} & \textbf{$T_{\text{tot}}$ (s)} & \textbf{$d_{\min}$ (m)} & \textbf{$\Delta\Theta$ (rad)} & \textbf{Bloqueios (\%)} & \textbf{$e_p(t_f)$ (m)} & \textbf{$d_{\text{meta}}$ (m)} \\",
         r"\hline",
     ]
 
@@ -130,10 +141,14 @@ def gerar_tabela1():
     print("\n=== TABELA 1 CONSOLIDADA (N = 5 SEMENTES: 42..46) ===")
     for cen, cen_nome, met, met_nome in pares:
         resumos = []
+        dtheta_vals = []
         for s in SEEDS:
             jp = BATERIA_DIR / f"{cen}_{met}_seed{s}.json"
+            cp = BATERIA_DIR / f"{cen}_{met}_seed{s}.csv"
             if jp.exists():
                 resumos.append(json.loads(jp.read_text()))
+                if cp.exists():
+                    dtheta_vals.append(calcular_variacao_angular(cp))
         if not resumos:
             continue
 
@@ -150,7 +165,7 @@ def gerar_tabela1():
         linha_md = (
             f"| {cen_md} | **{met_nome}** | {taxa_suc:.0f}% | {colisoes} | "
             f"{fmt_ms(l_vals)} | {fmt_ms(t_vals, 1)} | {fmt_ms(d_vals)} | "
-            f"{taxa_bloq:.0f}% | {fmt_ms(ep_vals, 4)} | {fmt_ms(dm_vals)} |"
+            f"{fmt_ms(dtheta_vals)} | {taxa_bloq:.0f}% | {fmt_ms(ep_vals, 4)} | {fmt_ms(dm_vals)} |"
         )
         linhas_md.append(linha_md)
         print(linha_md)
@@ -158,7 +173,7 @@ def gerar_tabela1():
         linhas_tex.append(
             f"{cen_nome} & {met_nome} & {taxa_suc:.0f}\\% & {colisoes} & "
             f"{fmt_ms_tex(l_vals)} & {fmt_ms_tex(t_vals, 1)} & {fmt_ms_tex(d_vals)} & "
-            f"{taxa_bloq:.0f}\\% & {fmt_ms_tex(ep_vals, 4)} & {fmt_ms_tex(dm_vals)} \\\\"
+            f"{fmt_ms_tex(dtheta_vals)} & {taxa_bloq:.0f}\\% & {fmt_ms_tex(ep_vals, 4)} & {fmt_ms_tex(dm_vals)} \\\\"
         )
 
     linhas_tex.extend([r"\hline", r"\end{tabular}", r"\end{table*}"])

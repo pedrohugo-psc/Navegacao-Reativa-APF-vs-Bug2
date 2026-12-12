@@ -59,6 +59,7 @@ Já no segundo experimento, as métricas obtidas em cada execução foram:
     \item \textbf{Colisões:} contagem de eventos em que a menor leitura do LiDAR ficou abaixo do raio de colisão do chassi ($0{,}21\text{ m}$).
     \item \textbf{Comprimento real ($L_{\text{traj}}$) e tempo total ($T_{\text{tot}}$):} distância percorrida acumulada sobre o \textit{ground truth} e duração simulada até o encerramento.
     \item \textbf{Distância mínima aos obstáculos ($d_{\min}$):} menor distância medida pelo LiDAR ao longo de todo o percurso.
+    \item \textbf{Variação angular acumulada ($\Delta\Theta$):} soma das variações absolutas de orientação ao longo do percurso, $\Delta\Theta = \sum_{k=2}^{N}\left|\operatorname{wrapToPi}(\theta_{\text{gt},k} - \theta_{\text{gt},k-1})\right|$, usada para quantificar o esforço de manobra e a suavidade da trajetória.
     \item \textbf{Taxa de bloqueios (\%):} percentual de execuções encerradas por mínimo local/GNRON ou \textit{timeout}.
     \item \textbf{Erro odométrico final ($e_p(t_f)$) e distância real final à meta ($d_{\text{meta}}$):} desvios avaliados no instante final em relação ao \textit{ground truth}.
 \end{itemize}
