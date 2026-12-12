@@ -2,24 +2,38 @@
 __pycache__/
 *.py[cod]
 *$py.class
+.venv/
+venv/
+env/
 
 # ROS 2 / colcon build artifacts
 ros2_ws/build/
 ros2_ws/install/
 ros2_ws/log/
 
-# LaTeX auxiliary files
+# LaTeX / Beamer auxiliary files
 *.aux
 *.bbl
 *.blg
 *.fdb_latexmk
 *.fls
 *.log
+*.nav
 *.out
+*.snm
 *.synctex.gz
 *.toc
+*.vrb
 
 # OS / Editor
 .DS_Store
 Thumbs.db
 *~
+
+# Artigo LaTeX: versionar apenas o PDF final
+Artigo_Navegacao_Reativa_APF_vs_Bug2/*
+!Artigo_Navegacao_Reativa_APF_vs_Bug2/Artigo_Navegacao_Reativa_APF_vs_Bug2.pdf
+
+# Slides Beamer: versionar apenas o PDF final
+Slides_Navegacao_Reativa_APF_vs_Bug2/*
+!Slides_Navegacao_Reativa_APF_vs_Bug2/Slides_Navegacao_Reativa_APF_vs_Bug2.pdf

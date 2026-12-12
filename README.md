@@ -26,14 +26,14 @@ Este repositório apresenta a modelagem, implementação e avaliação experimen
 
 ### Etapa II — Comparação APF vs. Bug2 ($N = 5$ execuções, sementes `42..46`, média $\pm$ desvio padrão)
 
-| Cenário | Método | Sucesso (%) | Colisões | $L_{\text{traj}}$ (m) | $T_{\text{tot}}$ (s) | $d_{\min}$ (m) | Bloqueios (%) | $e_p(t_f)$ (m) | $d_{\text{meta}}$ (m) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Cenário A (Esparsos) | **APF** | 100% | 0 | 10,01 ± 0,00 | 33,4 ± 0,1 | 0,28 ± 0,00 | 0% | 0,0060 ± 0,0027 | 0,20 ± 0,01 |
-| Cenário A (Esparsos) | **Bug2** | 100% | 0 | 9,68 ± 0,02 | 37,2 ± 0,2 | 0,36 ± 0,00 | 0% | 0,0098 ± 0,0033 | 0,20 ± 0,01 |
-| Cenário B (Armadilha "U") | **APF** | 0% | 0 | 3,05 ± 0,00 | 13,2 ± 0,0 | 0,47 ± 0,00 | 100% | 0,0005 ± 0,0006 | 3,14 ± 0,00 |
-| Cenário B (Armadilha "U") | **Bug2** | 100% | 0 | 12,25 ± 0,02 | 45,9 ± 0,1 | 0,38 ± 0,00 | 0% | 0,0096 ± 0,0022 | 0,20 ± 0,01 |
-| Cenário GNRON | **APF** | 0% | 0 | 5,65 ± 0,00 | 22,6 ± 0,0 | 0,80 ± 0,00 | 100% | 0,0018 ± 0,0012 | 0,35 ± 0,00 |
-| Cenário GNRON | **Bug2** | 100% | 0 | 5,81 ± 0,00 | 17,2 ± 0,0 | 0,66 ± 0,00 | 0% | 0,0039 ± 0,0007 | 0,19 ± 0,00 |
+| Cenário | Método | Sucesso (%) | Colisões | $L_{\text{traj}}$ (m) | $T_{\text{tot}}$ (s) | $d_{\min}$ (m) | $\Delta\Theta$ (rad) | Bloqueios (%) | $e_p(t_f)$ (m) | $d_{\text{meta}}$ (m) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Cenário A (Esparsos) | **APF** | 100% | 0 | 10,01 ± 0,00 | 33,4 ± 0,1 | 0,28 ± 0,00 | 12,43 ± 0,06 | 0% | 0,0060 ± 0,0027 | 0,20 ± 0,01 |
+| Cenário A (Esparsos) | **Bug2** | 100% | 0 | 9,68 ± 0,02 | 37,2 ± 0,2 | 0,36 ± 0,00 | 11,16 ± 0,18 | 0% | 0,0098 ± 0,0033 | 0,20 ± 0,01 |
+| Cenário B (Armadilha "U") | **APF** | 0% | 0 | 3,05 ± 0,00 | 13,2 ± 0,0 | 0,47 ± 0,00 | 5,78 ± 0,11 | 100% | 0,0005 ± 0,0006 | 3,14 ± 0,00 |
+| Cenário B (Armadilha "U") | **Bug2** | 100% | 0 | 12,25 ± 0,02 | 45,9 ± 0,1 | 0,38 ± 0,00 | 11,30 ± 0,08 | 0% | 0,0096 ± 0,0022 | 0,20 ± 0,01 |
+| Cenário GNRON | **APF** | 0% | 0 | 5,65 ± 0,00 | 22,6 ± 0,0 | 0,80 ± 0,00 | 0,22 ± 0,01 | 100% | 0,0018 ± 0,0012 | 0,35 ± 0,00 |
+| Cenário GNRON | **Bug2** | 100% | 0 | 5,81 ± 0,00 | 17,2 ± 0,0 | 0,66 ± 0,00 | 0,00 ± 0,00 | 0% | 0,0039 ± 0,0007 | 0,19 ± 0,00 |
 
 ---
 
@@ -43,7 +43,10 @@ Este repositório apresenta a modelagem, implementação e avaliação experimen
 Projeto6_PedroHugo/
 ├── README.md
 ├── .gitignore
-├── Artigo_Navegacao_Reativa_APF_vs_Bug2/   # Artigo científico em LaTeX (IEEEtran)
+├── Artigo_Navegacao_Reativa_APF_vs_Bug2/
+│   └── Artigo_Navegacao_Reativa_APF_vs_Bug2.pdf    # Artigo científico completo (IEEEtran, 8 páginas)
+├── Slides_Navegacao_Reativa_APF_vs_Bug2/
+│   └── Slides_Navegacao_Reativa_APF_vs_Bug2.pdf    # Apresentação oral em PDF (16 slides)
 ├── ros2_ws/
 │   └── src/projeto6_navegacao/
 │       ├── config/bridge_params.yaml       # Ponte ros_gz_bridge (/clock, /cmd_vel, /joint_states, /scan, /ground_truth/odom)
